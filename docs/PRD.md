@@ -1,7 +1,7 @@
 # FamilyHub — Product Requirements Document
 
-**Version:** 1.0  
-**Status:** Baseline Product Specification — Ready for Validation and Technical Planning  
+**Version:** 1.1  
+**Status:** Updated After Initial Product Validation  
 **Product:** FamilyHub  
 **Tagline:** *One Family. One Space. Better Together.*
 
@@ -9,11 +9,15 @@
 
 FamilyHub is a multi-family digital platform that gives each family a private workspace to coordinate activities, household responsibilities, finances, bills, important information, and household inventory.
 
-Each family member has an individual account. Members can access a family workspace according to their assigned role and permissions. The initial product is a responsive web application. A Flutter mobile application may be considered in a later phase.
+Each family member has an individual account. Members can access a family workspace according to their assigned role and permissions.
+
+The initial product is a responsive web application. A Flutter mobile application may be considered in a later phase.
 
 ## 2. Problem Statement
 
-Families commonly coordinate their daily activities and household administration through separate channels such as messaging applications, verbal conversations, paper notes, and individual spreadsheets. This can make it difficult to:
+Families commonly coordinate their daily activities and household administration through separate channels such as messaging applications, verbal conversations, paper notes, and individual spreadsheets.
+
+This can make it difficult to:
 
 1. Coordinate schedules between family members.
 2. Record and review household expenses.
@@ -23,25 +27,28 @@ Families commonly coordinate their daily activities and household administration
 6. Understand the activities and responsibilities of family members.
 7. Monitor household supplies and shopping needs.
 
-FamilyHub addresses this problem by providing one shared, permission-controlled workspace for household coordination.
+FamilyHub addresses these problems by providing one shared, permission-controlled workspace for household coordination.
 
-**Validation status:** These problems are based on initial product discovery and user-provided observations. They are hypotheses to validate with actual families; they must not be presented as statistically validated findings.
+**Validation status:** Initial product validation has been conducted through an online questionnaire involving 14 respondents. The findings provide exploratory evidence of user needs and are used to refine feature priorities. They should not be interpreted as statistically representative of all families.
 
 ## 3. Product Vision and Goals
 
 ### Vision
+
 Make household coordination easier by giving every family a clear, shared, and trusted digital space.
 
-### Product goals
+### Product Goals
+
 - Centralize family schedules and announcements.
 - Make household tasks and ownership visible.
 - Support simple household income and expense recording.
 - Reduce missed bill due dates.
 - Track basic household supplies and shopping needs.
 - Protect each family's data from other families on the platform.
-- Keep the experience understandable for users of different ages and technical abilities.
+- Keep the experience understandable for users of different ages.
 
-### Out of scope for MVP
+### Out of Scope for MVP
+
 - Real bank account or payment-provider integration.
 - Automatic bill payment.
 - In-app family chat.
@@ -54,16 +61,20 @@ Make household coordination easier by giving every family a clear, shared, and t
 
 ## 4. Target Users and Roles
 
-The initial target is a household of approximately 3–6 members. The initial discovery included a typical family size of 4–5 people.
+The initial target is a household of approximately 3–6 members.
+
+Initial questionnaire findings included 9 respondents from households with 3–4 members and 5 respondents from households with 5–6 members.
 
 ### Roles
+
 - **Family Owner:** Creates the family workspace; manages settings, members, invitations, and role assignments; retains ownership of the workspace.
 - **Family Admin:** Receives delegated permissions to help manage family operations.
 - **Family Member:** Views information permitted by the family settings and can create or update permitted schedules, tasks, transactions, and household information.
 
 A user has an individual account. The platform is designed as a multi-family service: a user may be able to participate in more than one family workspace in a future-compatible design.
 
-### Preliminary personas (hypotheses)
+### Preliminary Personas (Hypotheses)
+
 1. **Parent / Financial Coordinator:** Wants household expenses and bills to be visible and recorded.
 2. **Parent / Household Coordinator:** Wants schedules, tasks, and stock information organized.
 3. **University Student:** Needs to see family schedules and assigned responsibilities while managing their own activities.
@@ -71,9 +82,87 @@ A user has an individual account. The platform is designed as a multi-family ser
 
 These personas are working hypotheses, not validated research personas. Confirm them through interviews and usability testing before making high-impact product decisions.
 
-## 5. MVP Scope
+## 5. MVP Scope and Feature Priorities
 
-### Included modules
+The MVP includes the following ten modules. Their implementation priorities have been refined based on the initial questionnaire results.
+
+### 5.1 MVP Priority Classification
+
+| Priority | Module | Decision |
+|---|---|---|
+| P0 – Foundation | Authentication and Profile | Required |
+| P0 – Foundation | Family Workspace and Membership | Required |
+| P0 – Foundation | Dashboard | Required |
+| P1 – High | Finance | High priority |
+| P1 – High | Bills | High priority |
+| P2 – Medium | Family Board | Keep |
+| P2 – Medium | Household Inventory and Shopping List | Keep |
+| P2 – Medium | Tasks | Keep |
+| P2 – Medium | Calendar | Keep |
+| Supporting | In-app Notifications | Keep as supporting functionality |
+
+Priority definitions:
+
+- **P0 – Foundation:** Essential capabilities required for the application and its family workspace to function securely.
+- **P1 – High:** Business features receiving the strongest priority based on user validation.
+- **P2 – Medium:** Relevant MVP capabilities that remain in scope but can follow the initial high-priority modules.
+- **Supporting:** Cross-module functionality that helps users receive and manage relevant updates.
+
+### 5.2 Priority Rationale Based on Validation
+
+The initial questionnaire involved 14 respondents.
+
+The most selected features were:
+
+| Feature | Respondents | Percentage |
+|---|---:|---:|
+| Income and expense recording | 11 | 78.6% |
+| Bill payment reminders | 5 | 35.7% |
+| Family announcements and information | 5 | 35.7% |
+| Household inventory monitoring | 5 | 35.7% |
+| Household task management | 3 | 21.4% |
+| Family shopping list | 3 | 21.4% |
+| Family calendar | 2 | 14.3% |
+| Activity notifications | 2 | 14.3% |
+
+The results support the following decisions:
+
+**Finance – P1**
+
+Income and expense recording received the highest selection rate, with 11 out of 14 respondents (78.6%). Additionally, 6 respondents reported that their families do not record household expenses.
+
+Finance is therefore the highest-priority business module.
+
+**Bills – P1**
+
+Nine respondents reported having experienced late bill payments because of forgotten or unknown payment schedules.
+
+Bill tracking and payment reminders should receive high implementation priority.
+
+**Family Board – P2**
+
+Five respondents selected family announcements and information sharing. The module remains relevant for centralizing important family information.
+
+**Household Inventory – P2**
+
+Five respondents selected household inventory monitoring. The module remains in scope to support household supply tracking and shopping needs.
+
+**Tasks – P2**
+
+Three respondents selected task management as a preferred feature. However, questionnaire responses also revealed that household tasks are sometimes forgotten or delayed. The module remains relevant.
+
+**Calendar – P2**
+
+Two respondents selected the family calendar as a preferred feature. Nevertheless, respondents described coordination difficulties involving work schedules, changing activities, and communication. The module remains in scope.
+
+**Notifications – Supporting**
+
+Notifications received fewer direct selections, but they support important workflows such as bill reminders, task updates, invitations, and family announcements.
+
+Notifications remain part of the MVP as supporting functionality.
+
+### 5.3 Included Modules
+
 1. Authentication and profile.
 2. Family workspace and membership.
 3. Dashboard.
@@ -85,7 +174,8 @@ These personas are working hypotheses, not validated research personas. Confirm 
 9. Basic household inventory and shopping list.
 10. In-app notifications.
 
-### Deferred modules
+### 5.4 Deferred Modules
+
 - Flutter application.
 - Push notifications.
 - Google Calendar integration.
@@ -98,7 +188,8 @@ These personas are working hypotheses, not validated research personas. Confirm 
 
 ## 6. Functional Requirements
 
-### Authentication and profile
+### Authentication and Profile
+
 - **FR-001:** A visitor can register an individual account.
 - **FR-002:** A registered user can log in.
 - **FR-003:** An authenticated user can log out.
@@ -106,7 +197,8 @@ These personas are working hypotheses, not validated research personas. Confirm 
 - **FR-005:** A user can request a password reset.
 - **FR-006:** The system stores passwords securely using an appropriate password-hashing mechanism.
 
-### Family workspace and membership
+### Family Workspace and Membership
+
 - **FR-007:** An authenticated user can create a family workspace.
 - **FR-008:** An authenticated user can join a family using a valid invitation.
 - **FR-009:** The system assigns the creator the Family Owner role.
@@ -116,6 +208,7 @@ These personas are working hypotheses, not validated research personas. Confirm 
 - **FR-013:** The system prevents users who are not members from accessing family data.
 
 ### Dashboard
+
 - **FR-014:** The dashboard displays a summary of today's family activities.
 - **FR-015:** The dashboard displays pending tasks.
 - **FR-016:** The dashboard displays a monthly household finance summary.
@@ -124,6 +217,7 @@ These personas are working hypotheses, not validated research personas. Confirm 
 - **FR-019:** The dashboard displays low-stock household items when such records exist.
 
 ### Calendar
+
 - **FR-020:** An authorized member can create a family event.
 - **FR-021:** An authorized member can view family events in calendar and/or list form.
 - **FR-022:** An authorized member can edit an event they are permitted to manage.
@@ -133,6 +227,7 @@ These personas are working hypotheses, not validated research personas. Confirm 
 - **FR-026:** The system respects event visibility and authorization when displaying event details.
 
 ### Tasks
+
 - **FR-027:** An authorized member can create a household task.
 - **FR-028:** A task can be assigned to a family member.
 - **FR-029:** A task can have a due date and description.
@@ -141,6 +236,7 @@ These personas are working hypotheses, not validated research personas. Confirm 
 - **FR-032:** The system retains relevant task status/history information.
 
 ### Finance
+
 - **FR-033:** An authorized member can record household income.
 - **FR-034:** An authorized member can record household expenses.
 - **FR-035:** A transaction can include amount, category, date, description, and creator.
@@ -150,6 +246,7 @@ These personas are working hypotheses, not validated research personas. Confirm 
 - **FR-039:** The system applies family finance visibility settings and role permissions.
 
 ### Bills
+
 - **FR-040:** An authorized member can create a bill record.
 - **FR-041:** A bill can include a name, amount, due date, and status.
 - **FR-042:** Members with permission can view upcoming and overdue bills.
@@ -157,12 +254,14 @@ These personas are working hypotheses, not validated research personas. Confirm 
 - **FR-044:** The system retains relevant bill status/history information.
 
 ### Family Board
+
 - **FR-045:** An authorized member can create a family announcement.
 - **FR-046:** Members can view announcements shared with their family.
 - **FR-047:** An authorized member can edit an announcement they are permitted to manage.
 - **FR-048:** An authorized member can delete an announcement they are permitted to manage.
 
-### Household inventory
+### Household Inventory
+
 - **FR-049:** An authorized member can add a household inventory item.
 - **FR-050:** An inventory item can include a name, quantity, unit, and minimum-stock threshold.
 - **FR-051:** An authorized member can update an item's quantity.
@@ -170,6 +269,7 @@ These personas are working hypotheses, not validated research personas. Confirm 
 - **FR-053:** Members can maintain a basic shopping list.
 
 ### Notifications
+
 - **FR-054:** The system can create in-app notifications for relevant family events or updates.
 - **FR-055:** A user can view their notifications.
 - **FR-056:** A user can mark a notification as read.
@@ -203,9 +303,11 @@ These personas are working hypotheses, not validated research personas. Confirm 
 ## 9. Technical Direction
 
 ### Architecture
+
 Use a **modular monolith** for the initial product. Microservices are not required for the MVP.
 
-### Proposed stack
+### Proposed Stack
+
 - Backend: Laravel / PHP.
 - Database: MySQL.
 - Web UI: Laravel Blade and Tailwind CSS.
@@ -217,16 +319,20 @@ Use a **modular monolith** for the initial product. Microservices are not requir
 - Deployment: Linux VPS or compatible PHP hosting.
 - Future mobile client: Flutter, consuming the API.
 
-### Suggested modules
+### Suggested Modules
+
 Authentication, Family, Dashboard, Calendar, Tasks, Finance, Bills, Announcements, Inventory, Notifications.
 
-### Data model direction
+### Data Model Direction
+
 Core entities:
+
 `users`, `families`, `family_members`, `family_invitations`, `events`, `tasks`, `transactions`, `bills`, `announcements`, `inventory_items`, `shopping_lists`, `notifications`.
 
 Family-owned records should carry `family_id`. Use appropriate foreign keys, indexes, `created_by`, `assigned_to` where relevant, and timestamps. Store money using a fixed-precision decimal type. Store timestamps consistently (UTC is recommended) and render them in the user's local timezone. Use soft deletes where they support recovery/audit needs.
 
-### API direction (illustrative)
+### API Direction (Illustrative)
+
 - `/api/register`
 - `/api/login`
 - `/api/user`
@@ -256,17 +362,57 @@ Exact route design may change during implementation, but authorization and famil
 - Back up the database and define a recovery process.
 - Consider audit history for sensitive operations, especially finance and role changes.
 
-## 11. Roadmap
+## 11. Development Roadmap
 
-1. **Phase 1 — Foundation:** Laravel setup, database, authentication, family workspace, roles, invitations, and family data isolation.
-2. **Phase 2 — Core activities:** Dashboard, calendar, tasks, and Family Board.
-3. **Phase 3 — Household management:** Finance, summaries, bills, inventory, and shopping lists.
-4. **Phase 4 — Quality and notifications:** In-app notifications, authorization tests, responsive refinement, validation, and security review.
-5. **Phase 5 — Pilot deployment:** Deploy, onboard a small number of families, conduct user testing, collect feedback, fix issues, and evaluate results.
+The implementation sequence has been adjusted to reflect the initial validation findings while retaining the necessary technical dependencies.
+
+### Phase 1 — Foundation
+
+- Laravel project setup.
+- Database configuration.
+- Authentication and profile.
+- Family workspace creation and membership.
+- Roles and invitations.
+- Family data isolation and authorization.
+
+### Phase 2 — High-Priority Household Management
+
+- Finance module: income and expense recording.
+- Finance transaction history and monthly summary.
+- Bills module: bill records, due dates, and payment status.
+- Upcoming and overdue bill overview.
+- Dashboard integration for finance and bill summaries.
+
+### Phase 3 — Family Coordination and Information
+
+- Family Board announcements.
+- Household inventory and shopping list.
+- Household tasks and task assignments.
+- Family calendar and activity management.
+- Dashboard integration for activities, tasks, announcements, and inventory.
+
+### Phase 4 — Notifications and Quality
+
+- In-app notifications.
+- Bill reminders and relevant activity updates.
+- Authorization and family-isolation tests.
+- Functional and usability testing.
+- Responsive refinement.
+- Security review and bug fixing.
+
+### Phase 5 — Pilot Deployment
+
+- Deploy the application.
+- Onboard a small number of families.
+- Conduct user testing.
+- Collect feedback.
+- Fix issues.
+- Evaluate pilot results and determine subsequent development priorities.
 
 ## 12. Pilot Success Metrics
 
 Initial experimental targets:
+
 - 4–5 members registered in a pilot family.
 - At least 3 weekly active members.
 - At least 5 family calendar entries during the pilot.
@@ -279,7 +425,7 @@ These are initial evaluation targets, not proven product benchmarks. Adjust them
 
 ## 13. Risks and Open Questions
 
-| Risk / question | Required response |
+| Risk / Question | Required Response |
 |---|---|
 | MVP scope becomes too large | Implement modules in phases and protect MVP boundaries |
 | Family members do not adopt the tool | Test onboarding and reduce input friction |
@@ -289,13 +435,40 @@ These are initial evaluation targets, not proven product benchmarks. Adjust them
 | Too many notifications | Keep notifications relevant and controllable |
 | Records are not updated consistently | Make common updates quick and visible |
 
-Open questions to validate:
+### Open Questions to Validate
+
 - Which family members should see financial records by default?
 - Can a member belong to multiple family workspaces in the first release?
 - Which event types need private visibility?
 - Which notification types are genuinely useful?
 - Which inventory fields are essential for the pilot?
+- Should bill reminders remain visible until payment status is updated?
+- Which finance categories and transaction fields are most useful to family members?
 
 ## 14. Long-Term Opportunities
 
-Potential future work includes a Flutter app, push notifications, calendar integration, advanced budgeting, analytics, smart shopping support, AI-assisted planning, localization, and external integrations. These should only be prioritized when pilot evidence supports them.
+Potential future work includes:
+
+- Flutter mobile application.
+- Push notifications.
+- Calendar integration.
+- Advanced budgeting and financial analytics.
+- Smart shopping support.
+- AI-assisted planning.
+- Localization.
+- External integrations.
+
+These opportunities should only be prioritized when pilot evidence supports them.
+
+---
+
+**Document Change Summary — Version 1.1**
+
+- Updated product status following initial questionnaire validation.
+- Added explicit MVP priority classification.
+- Added validation-based rationale for feature priorities.
+- Elevated Finance and Bills in the development roadmap.
+- Retained all ten original MVP modules.
+- Preserved functional requirements FR-001 through FR-058.
+- Added open questions concerning finance visibility and bill reminders.
+- Clarified that questionnaire results are exploratory and not statistically representative.
