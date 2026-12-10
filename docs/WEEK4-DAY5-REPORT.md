@@ -2,7 +2,7 @@
 
 ## 1. Overview
 
-Day 5 berfokus pada penyempurnaan tampilan umum FamilyHub melalui layout bersama untuk halaman aplikasi dan autentikasi. Perubahan ini berada di luar fokus pengujian authorization keuangan yang direncanakan pada laporan Day 4.
+Pada 8 Desember 2026, dilakukan pembaruan tampilan umum FamilyHub melalui layout bersama untuk halaman aplikasi dan autentikasi. Pembaruan ini berada di luar fokus pengujian authorization keuangan yang direncanakan pada laporan Day 4.
 
 ## 2. Objectives
 
@@ -50,10 +50,14 @@ Pengujian ini bukan full test suite.
 - `git diff --check` berhasil.
 - Kedua test suite terarah berhasil dijalankan.
 
-## 6. Git
+## 6. Git dan Status Akhir
 
-Perubahan aplikasi terkait sebelumnya sempat ter-push ke repository `family-hub-app`. Commit tersebut kemudian di-revert secara terpisah setelah repository tujuan diklarifikasi. Laporan ini dicatat di repository dokumentasi `family-hub`.
+- Repository aplikasi: `novaskyy224-ux/family-hub-app`.
+- Commit implementasi: `7f348d2` (`feat: refresh FamilyHub layouts and branding`).
+- Commit revert: `b72beb2` (`revert: undo FamilyHub layout changes`).
+- Kedua commit sudah di-push ke branch `main`; revert dibuat sebagai commit baru tanpa menulis ulang riwayat.
+- Repository dokumentasi: `novaskyy224-ux/family-hub`. Laporan pembaruan ini dicatat di repository tersebut.
 
 ## 7. Conclusion
 
-Layout aplikasi dan autentikasi kini memiliki struktur serta branding FamilyHub yang konsisten, dengan navigasi responsif dan aksesibilitas dasar. Pengujian terarah untuk layout dan notifikasi undangan berhasil, tetapi full test suite tidak dijalankan.
+Implementasi layout aplikasi dan autentikasi sempat dibuat dan diuji: navigasi responsif, branding konsisten, serta aksesibilitas dasar. Namun, implementasi tersebut kemudian di-revert dari `family-hub-app` sesuai arahan. Karena itu, perubahan UI ini tercatat sebagai riwayat pembaruan, bukan kondisi source code aktif saat ini. Pengujian terarah saat implementasi berhasil, tetapi full test suite tidak dijalankan.
